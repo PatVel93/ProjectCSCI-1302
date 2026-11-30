@@ -1,8 +1,12 @@
 package ch14;
 
 import java.io.File;
-
+import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Paths;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -13,15 +17,20 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+//import javafx.scene.shape.Path;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 
 public class SceneController implements Initializable {
@@ -61,8 +70,7 @@ public class SceneController implements Initializable {
         songs = new ArrayList<File>();
 
         	directory = new File(System.getProperty("user.home"), "ProjectMusic");
-        	files = directory.listFiles()
-        			;
+        	files = directory.listFiles();
         	if(files != null) {
         		for(File file : files) {
         			String name = file.getName().toLowerCase();
@@ -113,22 +121,25 @@ public class SceneController implements Initializable {
 
         media = new Media(songs.get(songNumber).toURI().toString());
         mediaPlayer = new MediaPlayer(media);
+        
         mediaPlayer.setOnReady(() -> {
         	songProgressBar.setMax(media.getDuration().toSeconds());
         });
+        
         songLabel.setText(songs.get(songNumber).getName().substring(0, songs.get(songNumber).getName().length() - 4));
 
         for (int i = 0; i < speeds.length; i++) {
             speedBox.getItems().add(Integer.toString(speeds[i]) + "%");
         }
-        var iconStream = getClass().getResourceAsStream("icon.png");
+        
+        /*var iconStream = getClass().getResourceAsStream("icon.png");
         if(iconStream != null) {
         	Image image = new Image(iconStream);
         	imageView.setImage(image);
         }else {
         	System.out.println("Could not find icon.png in package!");
         }
-    
+    */
 
         speedBox.setOnAction(this::changeSpeed);
 
@@ -140,6 +151,9 @@ public class SceneController implements Initializable {
 
         });
         
+        
+        //Eimy's add ons
+        //The Music Slider!
         //add a slider that can jump to a specific time stamp when dragged and released
         songProgressBar.valueChangingProperty().addListener((obs, wasChagning, isChanging) -> {
         	if(!isChanging && mediaPlayer != null) {
@@ -207,10 +221,27 @@ public class SceneController implements Initializable {
         fc.getExtensionFilters().add(ext);
         File song = fc.showOpenDialog(window);
         event.consume();
+        songs.add(song);
         
-        if(song != null) {
+        /*f(song != null) {
         	songs.add(song);
         }
+        */
+    }
+    
+    //Patti's section changes
+    public static void imageUpload(String filePathString) {
+    	Path path = Paths.get(filePathString);
+    	if(Files.exists(path)) {
+    		System.out.print("Album found: " + path.toAbsolutePath());
+    	}else {
+    		System.out.println("Album not found in files: " + filePathString);
+    	}
+    }
+    
+    //handler for the mouse click action for changing the background to a specific color the album cover
+    public void colorPicker() {
+    	
     }
 
     public void handleMedia() {
@@ -307,6 +338,16 @@ public class SceneController implements Initializable {
         System.exit(0);
     }
 
+    //this action will take you back to the main menu
+    @FXML
+    private void goBackToMainMenu(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
     public void beginTimer() {
         timer = new Timer();
         task = new TimerTask() {
