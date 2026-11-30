@@ -1,6 +1,7 @@
 package ch14;
 
 import javafx.application.Application;
+
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -14,19 +15,24 @@ public class JMusic extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("Scene.fxml"));
-
+    	Parent root = FXMLLoader.load(getClass().getResource("MainMenu.fxml"));
+    //	Parent root = FXMLLoader.load(getClass().getResource("Scene.fxml"));
         Scene scene = new Scene(root);
-        stage.setTitle("jMusic Player by Eimy<3");
-        var appIconStream = getClass().getResourceAsStream("icon.png");
+        
+        
+        stage.setTitle("jMusic Player - Main Menu");
+        
+       /* var appIconStream = getClass().getResourceAsStream("icon.png");
         if(appIconStream != null) {
         	stage.getIcons().add(new Image(appIconStream));
         }
-       
+      */
+        
         stage.setWidth(600);
-        stage.setHeight(475);
+        stage.setHeight(500);
         stage.setResizable(false);
 
+        
         stage.setScene(scene);
         stage.show();
 
