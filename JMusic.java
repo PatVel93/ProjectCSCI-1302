@@ -18,10 +18,11 @@ public class JMusic extends Application {
     	Scene scene = new Scene(root);
         
 
-        //Scene scene2 = new Scene(root);
         stage.setTitle("jMusic Player - Main Menu");
-        //Image icon = new Image("icon.png");
-        //stage.getIcons().add(icon);
+        //if you have issues due to the image, the way to fix the issue is to download the image 
+       //png from the github into the src to open the image file 
+        Image icon = new Image("icon.png");
+        stage.getIcons().add(icon);
         stage.setWidth(600);
         stage.setHeight(500);//Changed the height from 475 to 500
         stage.setResizable(false);
