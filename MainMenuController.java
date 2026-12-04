@@ -2,16 +2,31 @@
 package ch14;
 
 import java.io.IOException;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.Node;
 import javafx.stage.Stage;
 
+
+
 public class MainMenuController {
+	@FXML
+	//this is to go back to the main menu 
+	public void goBackToMainMenu(ActionEvent event) throws IOException {
+
+	    Parent root = FXMLLoader.load(
+	        getClass().getResource("MainMenu.fxml")
+	    );
+
+	    Stage stage = (Stage)
+	        ((Node) event.getSource()).getScene().getWindow();
+
+	    stage.setScene(new Scene(root));
+	    stage.show();
+	}
 
     @FXML
     public void openDefaultPlayer(ActionEvent event) throws IOException {
@@ -51,7 +66,7 @@ public void openCustomPlayer(ActionEvent event)
 
     stage.setScene(new Scene(root));
     stage.setTitle("Customize jMusic Player");
-        }
+}
 @FXML
 public void openCredits(ActionEvent event) throws IOException{
     System.out.println("Credits selected!");
