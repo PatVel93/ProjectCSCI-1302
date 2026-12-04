@@ -1,5 +1,4 @@
-# CSCI-1302
-Final project
+# CSCI-1302 Final Project
 jMusic Player
 
 jMusic Player is a desktop music player developed using Java and JavaFX that provides users with a simple, interactive, and customizable listening experience. The application allows users to import MP3 files, play and pause music, switch between songs, adjust playback speed and volume, and navigate to specific timestamps.
