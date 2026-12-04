@@ -86,9 +86,10 @@
                </stops>
             </LinearGradient>
          </fill>
+         <!-- Effects on the buttons -->
       </Circle>
       <Button fx:id="pauseButton" layoutX="272.0" layoutY="356.0" mnemonicParsing="false" onAction="#handleMedia" prefHeight="56.0" prefWidth="56.0" style="-fx-background-color: transparent;" text="" textFill="WHITE">
-         <font>
+       <font>
             <Font size="20.0" />
          </font>
          <effect>
@@ -107,7 +108,7 @@
             <Font size="14.0" />
          </font>
       </Button>
-      <Label layoutX="216.0" layoutY="34.0" text="jMusic Player" textFill="WHITE">
+      <Label layoutX="155.0" layoutY="34.0" text="CoolBeanz Music Player" textFill="WHITE">
          <font>
             <Font name="Raleway Black" size="26.0" />
          </font>
@@ -117,14 +118,9 @@
       </Label>
       <ComboBox fx:id="speedBox" layoutX="385.0" layoutY="370.0" prefHeight="28.0" prefWidth="77.0" promptText="100%" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: white; -fx-border-radius: 20px; -fx-border-width: 2px; -fx-color: white; -fx-accent: white;" />
       <Slider fx:id="volumeSlider" layoutX="385.0" layoutY="108.0" orientation="VERTICAL" prefHeight="102.0" prefWidth="14.0" style="-fx-accent: red; -fx-background-radius: 20px;" value="50.0" />
-      <ProgressBar fx:id="songProgressBar" layoutX="200.0" layoutY="324.0" prefWidth="200.0" progress="0.0" style="-fx-accent: white; -fx-text-box-border: 0;">
-         <effect>
-            <MotionBlur />
-         </effect>
-      </ProgressBar>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#000018" height="15.0" layoutX="182.0" layoutY="321.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="236.0" />
+      <Slider fx:id="songProgressBar" layoutX="200.0" layoutY="324.0" prefWidth="200.0" style="-fx-accent: #f200ff; -fx-control-inner-background: #333355"/>
       <Circle fill="WHITE" layoutX="201.0" layoutY="384.0" radius="14.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="2.0" />
-      <Button fx:id="previousButton1" alignment="CENTER" layoutX="187.0" layoutY="370.0" mnemonicParsing="false" onAction="#resetMedia" prefHeight="28.0" prefWidth="28.0" style="-fx-background-color: transparent;" text="" textAlignment="CENTER">
+      <Button fx:id="resetButton" alignment="CENTER" layoutX="187.0" layoutY="370.0" mnemonicParsing="false" onAction="#resetMedia" prefHeight="28.0" prefWidth="28.0" style="-fx-background-color: transparent;" text="" textAlignment="CENTER">
          <font>
             <Font size="10.5" />
          </font>
@@ -139,7 +135,7 @@
             </LinearGradient>
          </stroke>
       </Circle>
-      <Button fx:id="pauseButton1" layoutX="530.0" layoutY="14.0" mnemonicParsing="false" onAction="#closeApp" prefHeight="56.0" prefWidth="56.0" style="-fx-background-color: transparent;" text="" textFill="WHITE">
+      <Button fx:id="pauseButton1" layoutX="530.0" layoutY="14.0" mnemonicParsing="false" onAction="#closeApp" prefHeight="56.0" prefWidth="56.0" style="-fx-background-color: transparent;" text="x" textFill="WHITE">
          <font>
             <Font name="Segoe MDL2 Assets" size="20.0" />
          </font>
@@ -157,7 +153,7 @@
             </LinearGradient>
          </stroke>
       </Circle>
-      <Button fx:id="pauseButton11" layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#browseMusic" prefHeight="56.0" prefWidth="56.0" style="-fx-background-color: transparent;" text="" textFill="WHITE">
+      <Button fx:id="pauseButton11" layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#browseMusic" prefHeight="56.0" prefWidth="56.0" style="-fx-background-color: transparent;" text="+" textFill="WHITE">
          <font>
             <Font name="Segoe MDL2 Assets" size="22.0" />
          </font>
@@ -165,7 +161,25 @@
             <DropShadow color="#000000bf" offsetY="2.0" />
          </effect>
       </Button>
-      <Label layoutX="195.0" layoutY="14.0" text="Made by the Coolbeanz" textFill="WHITE">//shifted the title 
+      <Circle fill="TRANSPARENT" layoutX="42.0" layoutY="433.0" radius="28.0" strokeType="INSIDE" strokeWidth="3.0">
+         <stroke>
+            <LinearGradient endY="1.0" startX="1.0">
+               <stops>
+                  <Stop color="#f200ff" />
+                  <Stop color="#6a00ff" offset="1.0" />
+               </stops>
+            </LinearGradient>
+         </stroke>
+      </Circle>
+      <Button fx:id="backButton" layoutX="14.0" layoutY="405.0" mnemonicParsing="false" onAction="#goBackToMainMenu" prefHeight="56.0" prefWidth="56.0" style="-fx-background-color: transparent;" text="←" textFill="WHITE">
+         <font>
+            <Font size="22.0" />
+         </font>
+         <effect>
+            <DropShadow color="#000000bf" offsetY="2.0" />
+         </effect>
+      </Button>
+      <Label layoutX="176.0" layoutY="14.0" text="Coded with love by CoolBeanz" textFill="WHITE">
          <font>
             <Font name="Raleway Regular" size="17.0" />
          </font>
