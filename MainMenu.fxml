@@ -2,23 +2,125 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.effect.DropShadow?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
+<VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ch14.MainMenuController"
       alignment="CENTER"
-      spacing="25"
+      spacing="15"
       prefWidth="600"
-      prefHeight="475">
+      prefHeight="475"
+      style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);">
 
-    <Label text="Welcome to jMusic Player"
-           style="-fx-font-size: 24px;" />
+    <!-- Vinyl Record and Equalizer -->
 
-    <Label text="Please select your music player" />
+    <HBox alignment="CENTER" spacing="15">
 
-    <Button text="Default Music Player"
-            onAction="#openDefaultPlayer" />
+        <!-- Left Equalizer -->
 
-    <Button text="Customized Music Player"
-            onAction="#openCustomPlayer" />
+        <HBox alignment="CENTER" spacing="5">
+            <Rectangle width="5" height="20" fill="#e94560"/>
+            <Rectangle width="5" height="40" fill="#e94560"/>
+            <Rectangle width="5" height="25" fill="#e94560"/>
+            <Rectangle width="5" height="55" fill="#e94560"/>
+            <Rectangle width="5" height="30" fill="#e94560"/>
+        </HBox>
+
+        <!-- Vinyl Record -->
+
+        <StackPane>
+
+            <Circle radius="55" fill="#101018"
+                    stroke="#44445c" strokeWidth="2">
+                <effect>
+                    <DropShadow color="#e94560" radius="15"/>
+                </effect>
+            </Circle>
+
+            <Circle radius="45" fill="TRANSPARENT"
+                    stroke="#303040"/>
+
+            <Circle radius="35" fill="TRANSPARENT"
+                    stroke="#303040"/>
+
+            <Circle radius="25" fill="TRANSPARENT"
+                    stroke="#303040"/>
+
+            <Circle radius="18" fill="#e94560"/>
+
+            <Circle radius="4" fill="#101018"/>
+
+        </StackPane>
+
+        <!-- Right Equalizer -->
+
+        <HBox alignment="CENTER" spacing="5">
+            <Rectangle width="5" height="30" fill="#e94560"/>
+            <Rectangle width="5" height="55" fill="#e94560"/>
+            <Rectangle width="5" height="25" fill="#e94560"/>
+            <Rectangle width="5" height="40" fill="#e94560"/>
+            <Rectangle width="5" height="20" fill="#e94560"/>
+        </HBox>
+
+    </HBox>
+
+    <!-- Title -->
+
+    <Label text="jMusic Player"
+           style="-fx-font-size: 32px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: white;"/>
+
+    <Label text="Your music. Your experience."
+           style="-fx-font-size: 14px;
+                  -fx-text-fill: #a0a0b8;"/>
+
+    <!-- Default Player -->
+
+    <Button text="▶   Default Music Player"
+            onAction="#openDefaultPlayer"
+            prefWidth="260"
+            prefHeight="45"
+            style="-fx-background-color: #e94560;
+                   -fx-text-fill: white;
+                   -fx-font-size: 15px;
+                   -fx-background-radius: 12;
+                   -fx-cursor: hand;"/>
+
+    <!-- Customized Player -->
+
+    <Button text="♫   Customized Music Player"
+            onAction="#openCustomPlayer"
+            prefWidth="260"
+            prefHeight="45"
+            style="-fx-background-color: #252d48;
+                   -fx-text-fill: white;
+                   -fx-font-size: 15px;
+                   -fx-background-radius: 12;
+                   -fx-border-color: #e94560;
+                   -fx-border-radius: 12;
+                   -fx-cursor: hand;"/>
+
+    <!-- Credits -->
+
+    <Button text="Credits"
+            onAction="#openCredits"
+            prefWidth="260"
+            prefHeight="40"
+            style="-fx-background-color: #252d48;
+                   -fx-text-fill: white;
+                   -fx-font-size: 15px;
+                   -fx-background-radius: 12;
+                   -fx-cursor: hand;"/>
+
+    <!-- Footer -->
+
+    <Label text="jMusic Player • Version 1.0"
+           style="-fx-font-size: 11px;
+                  -fx-text-fill: #a0a0b8;"/>
 
 </VBox>
