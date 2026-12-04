@@ -12,6 +12,7 @@ Key Features
 -Interactive music progress slider
 -Customizable background images
 Graphical user interface developed using JavaFX, FXML, and CSS
+Ensure that the icon.png and Logo png are inserted into your source file!
 
 Operating System Compatibility
 
