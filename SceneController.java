@@ -26,6 +26,11 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class SceneController implements Initializable {
 
@@ -39,10 +44,27 @@ public class SceneController implements Initializable {
     private ComboBox<String> speedBox;
     @FXML
     private Slider volumeSlider;
+    //this had to be changed from private ProgressBar songProgressBar; to allow Eimy's code to work
     @FXML
-    private ProgressBar songProgressBar;
+    private Slider songProgressBar;
     @FXML
     private ImageView imageView;
+    @FXML
+    public void goBackToMainMenu(ActionEvent event) throws IOException {
+    	
+    	stopPlayer();
+    	
+        Parent root = FXMLLoader.load(
+            getClass().getResource("MainMenu.fxml")
+        );
+
+        Stage stage = (Stage)
+            ((Node) event.getSource()).getScene().getWindow();
+
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+    
 
     private Media media;
     private MediaPlayer mediaPlayer;
@@ -85,6 +107,13 @@ public class SceneController implements Initializable {
 
         media = new Media(songs.get(songNumber).toURI().toString());
         mediaPlayer = new MediaPlayer(media);
+        /*Added this portion to account for when the song has been skipped so that it will
+         * adjust the slider to the duration of the new song currently playing 
+         */
+        mediaPlayer.setOnReady(() -> {
+            songProgressBar.setMax(media.getDuration().toSeconds());
+            songProgressBar.setValue(0);
+        });
 
         songLabel.setText(songs.get(songNumber).getName()
             .substring(0, songs.get(songNumber).getName().length() - 4));
@@ -95,8 +124,10 @@ public class SceneController implements Initializable {
             speedBox.getItems().add(Integer.toString(speeds[i]) + "%");
         }
 
-        //Image image = new Image("icon.png");
-        //imageView.setImage(image);
+        if (imageView != null) {
+            Image image = new Image("icon.png");
+            imageView.setImage(image);
+        }
 
         speedBox.setOnAction(this::changeSpeed);
 
@@ -107,8 +138,63 @@ public class SceneController implements Initializable {
             }
 
         });
-    }
+      //Eimy's add ons
+        //The Music Slider!
+     // Eimy's add ons
+     // The Music Slider!
 
+     // Set the slider range based on the song duration
+     mediaPlayer.setOnReady(() -> {
+         songProgressBar.setMax(media.getDuration().toSeconds());
+     });
+
+     // Jump to a specific timestamp when dragged and released
+     songProgressBar.valueChangingProperty().addListener(
+         (obs, wasChanging, isChanging) -> {
+             if (!isChanging && mediaPlayer != null) {
+                 mediaPlayer.seek(
+                     Duration.seconds(songProgressBar.getValue())
+                 );
+             }
+         });
+
+     // Jump to a specific timestamp when clicked
+     songProgressBar.setOnMouseReleased(event -> {
+         if (mediaPlayer != null) {
+             mediaPlayer.seek(
+                 Duration.seconds(songProgressBar.getValue())
+             );
+         }
+     });
+        
+      //add a slider that can jump to a specific time stamp when dragged and released
+      /*
+        songProgressBar.valueChangingProperty().addListener((obs, wasChagning, isChanging) -> {
+        	if(!isChanging && mediaPlayer != null) {
+        		mediaPlayer.seek(Duration.seconds(songProgressBar.getValue()));
+        	}
+        });
+*/
+        //jump to a specific time stamp when the progress bar is clicked directly on the track
+        songProgressBar.setOnMouseClicked(event -> {
+        	if(mediaPlayer != null) {
+        		mediaPlayer.seek(Duration.seconds(songProgressBar.getValue()));
+        	}
+        });
+    }
+    //this is a method to be able to stop the player from continuing to play
+    public void stopPlayer() {
+
+        cancelTimer();
+
+        if (mediaPlayer != null) {
+            mediaPlayer.stop();
+            mediaPlayer.dispose();
+        }
+
+        isPlay = true;
+    }
+    
     public void browseMusic(ActionEvent event) {
         /*
             System.out.println("Browse button pressed");
@@ -168,7 +254,7 @@ public class SceneController implements Initializable {
     }
 
     public void resetMedia() {
-        songProgressBar.setProgress(0);
+        songProgressBar.setValue(0);
         mediaPlayer.seek(Duration.seconds(0));
     }
 
@@ -236,15 +322,26 @@ public class SceneController implements Initializable {
         task = new TimerTask() {
             public void run() {
                 running = true;
+
                 double current = mediaPlayer.getCurrentTime().toSeconds();
-                double end = media.getDuration().toSeconds();
-                songProgressBar.setProgress(current / end);
+
+                Platform.runLater(() -> {
+                    if (!songProgressBar.isValueChanging()) {
+                        songProgressBar.setValue(current);
+                    }
+                });
             }
         };
         timer.scheduleAtFixedRate(task, 0, 500);
     }
-
+    /* Eimy's music bar uses the actual timestamp meanwhile the progressBar uses values
+     * from 0 to 1, this new if statement should be able to prevent the timer from jumping to a spot 
+     * without the user releasing the slider first 
+     */
     public void cancelTimer() {
         running = false;
+        if (timer != null) {
+        	timer.cancel();
+        }
     }
 }
