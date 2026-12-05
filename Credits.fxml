@@ -38,7 +38,7 @@
 
                 <!-- Member 1 -->
                 <VBox alignment="CENTER" spacing="2">
-                    <Label text="Team Member 1"
+                    <Label text="Team Members"
                            style="-fx-font-size: 13px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
                     <Label fx:id="member1" text="Samuel Velasquez &#10;Patricia Velasquez &#10;Eimy Lugo"
                     textAlignment= "CENTER" alignment= "CENTER"
