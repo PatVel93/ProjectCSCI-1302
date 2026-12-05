@@ -72,4 +72,16 @@ public class CustomizeController {
         stage.setScene(new Scene(root));
         stage.setTitle("Customized jMusic Player");
     }
+    @FXML
+    //this method will allow us to go back to the last scene
+    public void goBack(ActionEvent event) throws IOException {
+        Parent root = FXMLLoader.load(
+            getClass().getResource("MainMenu.fxml")
+        );
+        
+        Stage stage = (Stage)
+            ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.setTitle("jMusic Player - Main Menu");
+    }
 }
