@@ -22,11 +22,19 @@ public class JMusic extends Application {
         
         stage.setTitle("jMusic Player - Main Menu");
         
-       /* var appIconStream = getClass().getResourceAsStream("icon.png");
+        
+        //I have to use a different approach for the icons to be displayed
+        var appIconStream = getClass().getResourceAsStream("icon.png");
         if(appIconStream != null) {
         	stage.getIcons().add(new Image(appIconStream));
+        } else {
+        	System.out.println("Icon not found!");
         }
-      */
+      
+        
+        /*Image icon = new Image("/icon.png");
+        stage.getIcons().add(icon);
+        */
         
         stage.setWidth(600);
         stage.setHeight(500);
