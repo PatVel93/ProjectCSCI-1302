@@ -1,27 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.geometry.Insets?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="ch14.CustomizeController"
-      alignment="CENTER"
-      spacing="15"
-      prefWidth="600"
-      prefHeight="475">
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ch14.CustomizeController"
+            prefWidth="600"
+            prefHeight="475"
+            style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);">
 
-    <Label text="Customize Your Music Player"
-           style="-fx-font-size: 24px;"/>
+    <!-- Header -->
 
-    <ImageView fx:id="imagePreview"
-               fitWidth="200"
-               fitHeight="200"
-               preserveRatio="true"/>
+    <top>
+        <StackPane alignment="CENTER">
 
-    <Button text="Choose Album Image"
-            onAction="#chooseImage"/>
+            <padding>
+                <Insets top="20" left="20" right="20"/>
+            </padding>
 
-    <Button text="Launch Customized Player"
-            onAction="#launchPlayer"/>
+            <Label text="CUSTOMIZE YOUR PLAYER"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
 
-</VBox>
+            <Button text="‹ Back"
+                    onAction="#goBack"
+                    StackPane.alignment="CENTER_LEFT"
+                    style="-fx-background-color: rgba(255,255,255,0.15);
+                           -fx-text-fill: white;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;"/>
+                           
+
+        </StackPane>
+    </top>
+
+    <!-- Main customization section -->
+
+    <center>
+
+        <VBox alignment="CENTER" spacing="12">
+
+            <Label text="Make It Yours"
+                   style="-fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Give your music a personal touch."
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #a0a0b8;"/>
+
+            <!-- Album image preview container -->
+
+            <StackPane prefWidth="210"
+                       prefHeight="210"
+                       maxWidth="210"
+                       maxHeight="210"
+                       style="-fx-background-color: #252d48;
+                              -fx-background-radius: 18;
+                              -fx-border-color: #e94560;
+                              -fx-border-radius: 18;
+                              -fx-border-width: 1.5;">
+
+                <effect>
+                    <DropShadow color="#e94560"
+                                radius="12"
+                                spread="0.05"/>
+                </effect>
+
+                <!-- Placeholder before choosing an image -->
+
+                <VBox alignment="CENTER" spacing="8">
+
+                    <Label text="♫"
+                           style="-fx-font-size: 50px;
+                                  -fx-text-fill: #e94560;"/>
+
+                    <Label text="Album Image Preview"
+                           style="-fx-font-size: 13px;
+                                  -fx-text-fill: white;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="PNG, JPG or JPEG"
+                           style="-fx-font-size: 11px;
+                                  -fx-text-fill: #a0a0b8;"/>
+
+                </VBox>
+
+                <!-- Selected album image -->
+
+                <ImageView fx:id="imagePreview"
+                           fitWidth="220"
+                           fitHeight="220"
+                           preserveRatio="true"
+                           smooth="true"/>
+
+            </StackPane>
+
+            <!-- Choose image button -->
+
+            <Button text="Choose Album Image"
+                    onAction="#chooseImage"
+                    prefWidth="260"
+                    prefHeight="40"
+                    style="-fx-background-color: #252d48;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-background-radius: 12;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 12;
+                           -fx-cursor: hand;"/>
+
+            <!-- Launch music player -->
+
+            <Button text="▶   Launch Customized Player"
+                    onAction="#launchPlayer"
+                    prefWidth="260"
+                    prefHeight="45"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;"/>
+
+        </VBox>
+
+    </center>
+
+    <!-- Footer -->
+
+    <bottom>
+
+        <VBox alignment="CENTER" spacing="8">
+
+            <padding>
+                <Insets bottom="15" left="40" right="40"/>
+            </padding>
+
+            <Separator opacity="0.25"/>
+
+            <Label text="YOUR MUSIC. YOUR STYLE."
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #a0a0b8;"/>
+
+        </VBox>
+
+    </bottom>
+
+</BorderPane>
