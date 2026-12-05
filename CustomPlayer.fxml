@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ch14.CustomPlayerController"
+           prefWidth="600"
+           prefHeight="475"
+           style="-fx-background-color: #16213e;">
+
+    <!-- Album image background -->
+
+    <ImageView fx:id="backgroundImage"
+               fitWidth="600"
+               fitHeight="475"
+               preserveRatio="false"/>
+
+    <!-- Transparent dark overlay -->
+
+    <Pane mouseTransparent="true"
+          style="-fx-background-color: rgba(0,0,0,0.30);"/>
+
+    <BorderPane>
+
+        <!-- Header -->
+<top>
+    <StackPane alignment="CENTER">
+
+        <padding>
+            <Insets top="20" left="20" right="20"/>
+        </padding>
+
+        <!-- Centered title -->
+        <Label text="CUSTOMIZED PLAYER"
+               mouseTransparent="true"
+               style="-fx-font-size: 14px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: white;"/>
+
+        <!-- Back button -->
+        <Button text="‹ Back"
+                onAction="#goBack"
+                StackPane.alignment="CENTER_LEFT"
+                prefWidth="65"
+                prefHeight="30"
+                minWidth="65"
+                minHeight="30"
+                maxWidth="65"
+                maxHeight="30"
+                pickOnBounds="true"
+                style="-fx-background-color: rgba(255,255,255,0.15);
+                       -fx-text-fill: white;
+                       -fx-background-radius: 12;
+                       -fx-padding: 0;
+                       -fx-alignment: center;
+                       -fx-cursor: hand;"/>
+                <!-- Close application button -->
+
+			<Button text="✕"
+			        onAction="#closeApp"
+			        StackPane.alignment="CENTER_RIGHT"
+			        prefWidth="30"
+			        prefHeight="30"
+			        minWidth="30"
+			        minHeight="30"
+			        maxWidth="30"
+			        maxHeight="30"
+			        style="-fx-background-color: #e94560;
+			               -fx-text-fill: white;
+			               -fx-font-size: 16px;
+			               -fx-background-radius: 12;
+			               -fx-padding: 0;
+			               -fx-cursor: hand;"/>       
+
+    </StackPane>
+</top>
+
+        <!-- Main music player -->
+
+        <center>
+
+            <VBox alignment="CENTER" spacing="15">
+
+                <!-- Vinyl record graphic -->
+
+                <StackPane>
+
+                    <Circle radius="55"
+                            fill="#101018"
+                            stroke="#555568">
+
+                        <effect>
+                            <DropShadow radius="20"
+                                        color="#000000"/>
+                        </effect>
+
+                    </Circle>
+
+                    <Circle radius="45"
+                            fill="TRANSPARENT"
+                            stroke="#303040"/>
+
+                    <Circle radius="35"
+                            fill="TRANSPARENT"
+                            stroke="#303040"/>
+
+                    <Circle radius="25"
+                            fill="TRANSPARENT"
+                            stroke="#303040"/>
+
+                    <Circle radius="18"
+                            fill="#e94560"/>
+
+                    <Circle radius="4"
+                            fill="#101018"/>
+
+                </StackPane>
+
+                <!-- Transparent control panel -->
+
+                <VBox fx:id="pane"
+                      alignment="CENTER"
+                      spacing="10"
+                      maxWidth="470"
+                      style="-fx-background-color: rgba(15,15,25,0.80);
+                             -fx-background-radius: 25;
+                             -fx-border-color: rgba(255,255,255,0.20);
+                             -fx-border-radius: 25;">
+
+                    <padding>
+                        <Insets top="15" bottom="15"
+                                left="25" right="25"/>
+                    </padding>
+
+                    <!-- Now playing -->
+
+                    <Label text="NOW PLAYING"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #e94560;"/>
+
+                    <!-- Current song title -->
+
+                    <Label fx:id="songLabel"
+                           text="Your Music"
+                           wrapText="true"
+                           textAlignment="CENTER"
+                           alignment="CENTER"
+                           maxWidth="420"
+                           style="-fx-font-size: 20px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: white;"/>
+
+                    <!-- Eimy's music slider -->
+
+                    <Slider fx:id="songProgressBar"
+                            min="0"
+                            max="100"
+                            value="0"
+                            style="-fx-accent: #e94560;"/>
+
+                    <!-- Playback buttons -->
+
+                    <HBox alignment="CENTER" spacing="15">
+
+                        <!-- Previous -->
+
+                        <Button fx:id="previousButton"
+                                text="⏮"
+                                onAction="#previousMedia"
+                                prefWidth="40"
+                                prefHeight="40"
+                                style="-fx-background-color: rgba(255,255,255,0.15);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 18px;
+                                       -fx-background-radius: 50;
+                                       -fx-cursor: hand;"/>
+
+                        <!-- Play/Pause toggle button -->
+
+<Button fx:id="pauseButton"
+        text="▶"
+        onAction="#handleMedia"
+        prefWidth="50"
+        prefHeight="50"
+        minWidth="50"
+        minHeight="50"
+        style="-fx-background-color: #e94560;
+               -fx-text-fill: white;
+               -fx-font-size: 22px;
+               -fx-font-family: 'Segoe UI Symbol';
+               -fx-background-radius: 50;
+               -fx-padding: 0;
+               -fx-alignment: center;
+               -fx-cursor: hand;"/>
+
+                        <!-- Next -->
+
+                        <Button fx:id="nextButton"
+                                text="⏭"
+                                onAction="#nextMedia"
+                                prefWidth="40"
+                                prefHeight="40"
+                                style="-fx-background-color: rgba(255,255,255,0.15);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 18px;
+                                       -fx-background-radius: 50;
+                                       -fx-cursor: hand;"/>
+
+                        <!-- Reset -->
+
+                        <Button fx:id="resetButton"
+                                text="↻"
+                                onAction="#resetMedia"
+                                prefWidth="40"
+                                prefHeight="40"
+                                style="-fx-background-color: rgba(255,255,255,0.15);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 18px;
+                                       -fx-background-radius: 50;
+                                       -fx-cursor: hand;"/>
+
+                    </HBox>
+
+                    <!-- Volume and speed controls -->
+
+                    <HBox alignment="CENTER" spacing="12">
+
+                        <Label text="Volume"
+                               style="-fx-text-fill: white;"/>
+
+                        <Slider fx:id="volumeSlider"
+                                min="0"
+                                max="100"
+                                value="75"
+                                prefWidth="130"
+                                style="-fx-accent: #e94560;"/>
+
+                        <Label text="Speed"
+                               style="-fx-text-fill: white;"/>
+
+                        <ComboBox fx:id="speedBox"
+                                  prefWidth="90"
+                                  promptText="100%"/>
+
+                    </HBox>
+
+                    <!-- Import music button -->
+
+                    <Button text="+ Import Music"
+                            onAction="#browseMusic"
+                            prefWidth="140"
+                            style="-fx-background-color: rgba(255,255,255,0.15);
+                                   -fx-text-fill: white;
+                                   -fx-background-radius: 10;
+                                   -fx-cursor: hand;"/>
+
+                </VBox>
+
+            </VBox>
+
+        </center>
+
+        <!-- Footer -->
+
+        <bottom>
+
+            <HBox alignment="CENTER">
+
+                <padding>
+                    <Insets bottom="15"/>
+                </padding>
+
+                <Label text="YOUR MUSIC. YOUR STYLE."
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </bottom>
+
+    </BorderPane>
+
+</StackPane>
