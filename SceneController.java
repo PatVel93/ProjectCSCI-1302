@@ -1,6 +1,7 @@
 package ch14;
 
 import java.io.File;
+
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Paths;
@@ -28,10 +29,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-//import javafx.scene.shape.Path;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+
 
 public class SceneController implements Initializable {
 
@@ -50,6 +51,7 @@ public class SceneController implements Initializable {
     
     @FXML
     private ImageView imageView;
+    
 
     private Media media;
     private MediaPlayer mediaPlayer;
@@ -132,15 +134,20 @@ public class SceneController implements Initializable {
             speedBox.getItems().add(Integer.toString(speeds[i]) + "%");
         }
         
-        /*var iconStream = getClass().getResourceAsStream("icon.png");
-        if(iconStream != null) {
+        var iconStream = getClass().getResourceAsStream("icon.png");
+        if(imageView != null && iconStream != null) {
         	Image image = new Image(iconStream);
         	imageView.setImage(image);
         }else {
         	System.out.println("Could not find icon.png in package!");
         }
-    */
-
+    
+       /* 
+        if(imageView != null) {
+        	Image image = new Image("icon.png");
+        	imageView.setImage(image);
+        }
+	*/
         speedBox.setOnAction(this::changeSpeed);
 
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
@@ -167,6 +174,18 @@ public class SceneController implements Initializable {
         		mediaPlayer.seek(Duration.seconds(songProgressBar.getValue()));
         	}
         });
+    }
+    
+    //a method that is able to stop the player from continuing to play
+    public void stopPlayer() {
+    	cancelTimer();
+    	
+    	if(mediaPlayer != null) {
+    		mediaPlayer.stop();
+    		mediaPlayer.dispose();
+    	}
+    	
+    	isPlay = true;
     }
     
   
